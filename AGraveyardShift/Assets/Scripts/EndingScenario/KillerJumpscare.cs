@@ -942,6 +942,9 @@ public class KillerJumpscare : MonoBehaviour
 
     private void CloseReadableUI()
     {
+        // Someone kneeling at a headstone stands straight up first: the kill saves (and restores) the camera next.
+        TombstoneKneel.CancelForTakeover();
+
         if (ReadableUI.Instance != null && ReadableUI.Instance.IsOpen)
         {
             ReadableUI.Instance.Close();

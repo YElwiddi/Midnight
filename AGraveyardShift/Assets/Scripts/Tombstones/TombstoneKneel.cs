@@ -426,6 +426,37 @@ public class TombstoneKneel : MonoBehaviour
     /// <summary>True while someone is kneeling at a stone.</summary>
     public static bool IsReading => active != null;
 
+    /// <summary>
+    /// A kill is taking the player over: put the camera straight back in their head, standing, so the kill is staged
+    /// from standing height and whatever it saves and restores afterwards is the standing view, not the kneeling one
+    /// (a crypt death while kneeling used to leave the camera low and out in front of the body after the respawn).
+    /// Input is left to the taker.
+    /// </summary>
+    public static void CancelForTakeover()
+    {
+        if (active != null) active.Cancel();
+    }
+
+    private void Cancel()
+    {
+        if (phase != Phase.Release)   // by Release the camera is already back
+        {
+            if (cam != null)
+            {
+                var t = cam.transform;
+                t.localPosition = restLocalPos;
+                t.localRotation = restLocalRot;
+                cam.fieldOfView = restFov;
+            }
+            if (movement != null) movement.SyncRotationFromCamera();
+            RestoreTorch();
+            if (crosshair != null && crosshairWasOn) crosshair.SetActive(true);
+        }
+        phase = Phase.None;
+        if (active == this) active = null;
+        rereadAfter = Time.time + settings.rereadDelay;
+    }
+
     /// <summary>Kneel in front of this stone (called by ReadableTrigger.Interact).</summary>
     public void Read()
     {

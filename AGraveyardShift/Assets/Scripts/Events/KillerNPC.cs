@@ -1809,6 +1809,9 @@ public class KillerNPC : MonoBehaviour
     /// <summary>Closes notes, books and dialogue so nothing sits over the kill.</summary>
     private void CloseOpenUI()
     {
+        // Someone kneeling at a headstone stands straight up, so the kill is staged from standing height.
+        TombstoneKneel.CancelForTakeover();
+
         if (ReadableUI.Instance != null && ReadableUI.Instance.IsOpen)
         {
             ReadableUI.Instance.Close();

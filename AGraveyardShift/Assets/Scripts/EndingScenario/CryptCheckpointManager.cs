@@ -628,6 +628,8 @@ public class CryptCheckpointManager : MonoBehaviour
         {
             movement.enabled = true;
             movement.EnableAllInput();
+            // The camera back in the player's head, whatever the kill (or a kneel it cut short) did to it
+            movement.ResetCameraPose();
         }
 
         // Reset flashlight to normal state

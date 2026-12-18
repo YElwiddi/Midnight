@@ -78,6 +78,39 @@ public class Movement : MonoBehaviour
     private float configuredZoomFOV; // The FOV set by the event/NPC (before distance adjustment)
     private bool useCustomZoom = false;
 
+    // Where the camera sits in the player's head, as authored. ResetCameraPose puts it back there.
+    private Vector3 standingCameraLocalPosition;
+    private bool hasStandingCameraPosition;
+
+    void Awake()
+    {
+        RecordStandingCameraPosition();
+    }
+
+    private void RecordStandingCameraPosition()
+    {
+        if (hasStandingCameraPosition || playerCamera == null) return;
+        standingCameraLocalPosition = playerCamera.transform.localPosition;
+        hasStandingCameraPosition = true;
+    }
+
+    /// <summary>
+    /// Puts the camera back in the player's head: standing height, only the look pitch, the default field of view.
+    /// The crypt checkpoint respawn calls it, so nothing a kill did to the camera outlives the death.
+    /// </summary>
+    public void ResetCameraPose()
+    {
+        if (playerCamera == null) return;
+        if (hasStandingCameraPosition) playerCamera.transform.localPosition = standingCameraLocalPosition;
+        SyncRotationFromCamera();
+        playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0f, 0f);
+        if (defaultCameraFOV > 0f)
+        {
+            targetCameraFOV = defaultCameraFOV;
+            playerCamera.fieldOfView = defaultCameraFOV;
+        }
+    }
+
     // Mouse sensitivity and invert look come from the Settings screen (menu or pause menu).
     private void ApplyLookSettings()
     {
@@ -92,6 +125,7 @@ public class Movement : MonoBehaviour
 
     void Start()
     {
+        RecordStandingCameraPosition();
         ApplyLookSettings();
         GameSettings.Changed += ApplyLookSettings;
 
