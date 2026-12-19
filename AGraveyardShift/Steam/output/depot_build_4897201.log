@@ -1,16 +1,21 @@
-[2026-12-18 14:42:35]: Starting build for depot 4897201, content path is "C:\\Users\\Nikko\\Documents\\Midnight\\AGraveyardShift\\Builds\", build flags 0x0
-[2026-12-18 14:42:35]: Building file listing for depot 4897201 ...
-[2026-12-18 14:42:35]: Found 200 files for mapping: C:\Users\Nikko\Documents\Midnight\AGraveyardShift\Builds * -> .
-[2026-12-18 14:42:35]: Found 200 files (467 MB) for depot 4897201
-[2026-12-18 14:42:35]: Building depot 4897201, baseline manifest 8197889262901411976 (200 files)
-[2026-12-18 14:42:36]: Found 645 new chunks ( 645 used previously ) for depot 4897201, took 0 minutes, 1 seconds
-[2026-12-18 14:42:36]: Changes to baseline manifest 8197889262901411976 :
-[2026-12-18 14:42:36]: Changed: "A Graveyard Shift_Data\boot.config" 1 KB size, 1 KB changed 
-[2026-12-18 14:42:36]: Changed: "A Graveyard Shift_Data\globalgamemanagers" 243 KB size, 243 KB changed 
-[2026-12-18 14:42:36]: Changed: "A Graveyard Shift_Data\Managed\Assembly-CSharp.dll" 1126 KB size, 1126 KB changed 
-[2026-12-18 14:42:36]: Changed: "A Graveyard Shift_Data\resources.assets" 50724 KB size, 2943 KB changed 
-[2026-12-18 14:42:36]: Changed: "A Graveyard Shift_Data\sharedassets1.assets" 27510 KB size, 1024 KB changed 
-[2026-12-18 14:42:36]: Summary: 0 files added (0 bytes), 5 files changed (5.21 MB), 0 files removed (0 bytes)
-[2026-12-18 14:42:36]: Uploading new manifest to depot-ingest.discovery.steamserver.net (handle 17662635037596356861, 46898 bytes).
-[2026-12-18 14:42:37]: Uploading 8 out of 8 missing chunks.
-[2026-12-18 14:42:39]: Success! New manifestID 8594950565288345773 created and 8 new chunks uploaded.
+[2026-12-19 12:17:44]: Starting build for depot 4897201, content path is "C:\\Users\\Nikko\\Documents\\Midnight\\AGraveyardShift\\Builds\", build flags 0x0
+[2026-12-19 12:17:44]: Building file listing for depot 4897201 ...
+[2026-12-19 12:17:44]: Found 200 files for mapping: C:\Users\Nikko\Documents\Midnight\AGraveyardShift\Builds * -> .
+[2026-12-19 12:17:44]: Found 200 files (467 MB) for depot 4897201
+[2026-12-19 12:17:45]: Building depot 4897201, baseline manifest 8594950565288345773 (200 files)
+[2026-12-19 12:17:45]: Found 647 new chunks ( 645 used previously ) for depot 4897201, took 0 minutes, 0 seconds
+[2026-12-19 12:17:45]: Changes to baseline manifest 8594950565288345773 :
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\boot.config" 1 KB size, 1 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\globalgamemanagers" 243 KB size, 243 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\globalgamemanagers.assets" 467 KB size, 467 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\level0" 355 KB size, 355 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\level1" 11684 KB size, 1444 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\Managed\Assembly-CSharp.dll" 1151 KB size, 1151 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\resources.assets" 50724 KB size, 3456 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\sharedassets0.assets" 8405 KB size, 2823 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\sharedassets1.assets" 27513 KB size, 3474 KB changed 
+[2026-12-19 12:17:45]: Changed: "A Graveyard Shift_Data\sharedassets1.resource" 10763 KB size, 5643 KB changed 
+[2026-12-19 12:17:45]: Summary: 0 files added (0 bytes), 10 files changed (18.61 MB), 0 files removed (0 bytes)
+[2026-12-19 12:17:46]: Uploading new manifest to depot-ingest.discovery.steamserver.net (handle 17220300095012349963, 46935 bytes).
+[2026-12-19 12:17:46]: Uploading 28 out of 28 missing chunks.
+[2026-12-19 12:17:49]: Success! New manifestID 3178494903532872020 created and 28 new chunks uploaded.
