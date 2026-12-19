@@ -72,6 +72,18 @@ public class SpiritCrookedWalkSequence : SpiritDraggedSequence
     // Keyed by the rig, which is made for one kill and dropped after it: nothing here outlives a kill.
     private static readonly ConditionalWeakTable<KillSequenceRig, Layer> layers = new ConditionalWeakTable<KillSequenceRig, Layer>();
 
+    /// <summary>This kill's poser and painted mouth (no mouth: null), for a kill built on it. False once End has run.</summary>
+    protected bool TryGetLayer(KillSequenceRig rig, out KillPoser poser, out PaintedMaw maw)
+    {
+        poser = null;
+        maw = null;
+        Layer L;
+        if (!layers.TryGetValue(rig, out L) || L.poser == null) return false;
+        poser = L.poser;
+        maw = L.maw;
+        return true;
+    }
+
     public override float Duration { get { return walkCut + blackHold; } }
 
     private void OnValidate() { Layered(); }

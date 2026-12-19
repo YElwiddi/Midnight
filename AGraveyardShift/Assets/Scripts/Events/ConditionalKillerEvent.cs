@@ -203,6 +203,10 @@ public class ConditionalKillerEvent : ScriptableObject
     [Tooltip("If set, this sequence plays the whole kill (camera, killer, torch, lanterns, sound) instead of the jumpscare settings below. It starts when the killer is killStopDistance away.")]
     public KillSequence killSequence;
 
+    [Header("Spirit Corpse Run")]
+    [Tooltip("If set, the killer waits behind the open front gate leaf instead of at the spawn point, and comes at you as the Spirit's broken corpse (SpiritCorpseRun): she goes when you are within the activation distance and look at her (or come right up to her), and her chase contortion is off. Needs useAmbushMode.")]
+    public SpiritCorpseRunSettings corpseRun;
+
     [Header("Kill Sequence Settings")]
     [Tooltip("Distance from player where killer stops to perform kill animation")]
     [Range(0.5f, 5f)]

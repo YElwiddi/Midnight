@@ -37,6 +37,10 @@ public class KillSequenceRig
     public object state;
 
     public Transform head, neck, spine, chest, headTop;
+    /// <summary>Not ground either (a chase rig's killer is its model; this is the root the navmesh moves).</summary>
+    public Transform ignore;
+    // posing a killer that is still alive in the game: nothing of the game's is taken over
+    private bool chase;
 
     private readonly List<Object> spawned = new List<Object>();
     private PlayableGraph graph;
@@ -116,14 +120,43 @@ public class KillSequenceRig
         return rig;
     }
 
+    /// <summary>
+    /// Builds a rig for posing a killer that is still alive in the game (SpiritCorpseRun): around its model
+    /// (<paramref name="model"/>, the Animator's own object), posed in the world wherever it is wanted, while its root
+    /// (<paramref name="root"/>, not ground) goes on being moved by the navmesh. The camera, the torch, the lanterns
+    /// and the picture stay the game's.
+    /// </summary>
+    public static KillSequenceRig ForChase(Transform model, Transform root, Camera camera, Transform player)
+    {
+        var rig = new KillSequenceRig
+        {
+            camera = camera,
+            cam = camera.transform,
+            player = player,
+            killer = model,
+            ignore = root,
+            animator = model.GetComponent<Animator>(),
+            ground = model.position,
+            baseFov = camera.fieldOfView,
+            chase = true,
+        };
+        rig.SetForward(model.forward);
+        rig.startLook = rig.cam.position + rig.cam.forward * 5f;
+        rig.Init();
+        return rig;
+    }
+
     private void Init()
     {
-        camera.nearClipPlane = Mathf.Min(camera.nearClipPlane, 0.05f);
-        // NPCAntiPush pins the killer back to its navmesh anchor every LateUpdate while the agent is on.
-        NavMeshAgent agent = killer.GetComponent<NavMeshAgent>();
-        if (agent != null) agent.enabled = false;
-        NPCAntiPush antiPush = killer.GetComponent<NPCAntiPush>();
-        if (antiPush != null) antiPush.enabled = false;
+        if (!chase)
+        {
+            camera.nearClipPlane = Mathf.Min(camera.nearClipPlane, 0.05f);
+            // NPCAntiPush pins the killer back to its navmesh anchor every LateUpdate while the agent is on.
+            NavMeshAgent agent = killer.GetComponent<NavMeshAgent>();
+            if (agent != null) agent.enabled = false;
+            NPCAntiPush antiPush = killer.GetComponent<NPCAntiPush>();
+            if (antiPush != null) antiPush.enabled = false;
+        }
         if (vhs != null)
         {
             baseGlitch = vhs.glitchIntensity; baseRgb = vhs.rgbShiftAmount; baseScan = vhs.scanlineIntensity;
@@ -248,6 +281,7 @@ public class KillSequenceRig
         foreach (RaycastHit h in Physics.RaycastAll(origin, Vector3.down, 14f, ~0, QueryTriggerInteraction.Ignore))
         {
             if (h.collider.transform.IsChildOf(killer)) continue;
+            if (ignore != null && h.collider.transform.IsChildOf(ignore)) continue;
             if (player != null && h.collider.transform.IsChildOf(player)) continue;
             string n = h.collider.name.ToLowerInvariant();
             if (n.Contains("donotpass") || n.Contains("barrier") || n.Contains("invisible")) continue;

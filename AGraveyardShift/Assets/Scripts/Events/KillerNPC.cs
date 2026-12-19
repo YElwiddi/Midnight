@@ -280,6 +280,11 @@ public class KillerNPC : MonoBehaviour
     // Stuck detection for NavMeshAgent
     private float stuckTimer = 0f;
     private const float STUCK_THRESHOLD = 0.01f;
+
+    // The sanity-0 Spirit's wait behind the gate leaf and her run at you (SpiritCorpseRun), when the event names one:
+    // it decides when she goes and poses her; this still moves her and kills.
+    private SpiritCorpseRun corpseRun;
+    private bool corpseRunGoing, lanternsLocked;
     private bool navAgentAbandoned = false;
 
     // Lantern override
@@ -692,6 +697,16 @@ public class KillerNPC : MonoBehaviour
             return;
         }
 
+        // Behind the gate leaf she goes when you are within reach and look at her, or come right up to her.
+        if (corpseRun != null)
+        {
+            if (!corpseRunGoing && corpseRun.ShouldGo(activationDistance, playerLookAngle))
+            {
+                ActivateChase();
+            }
+            return;
+        }
+
         // Check if player is within activation distance (skipped when ignoreActivationDistance is set — the player only needs to SEE the killer)
         if (!ignoreActivationDistance && distanceToPlayer > activationDistance)
         {
@@ -945,9 +960,10 @@ public class KillerNPC : MonoBehaviour
         }
 
         // Override lanterns (turn red, lock them) as soon as chase begins
-        if (overrideLanternsOnJumpscare)
+        if (overrideLanternsOnJumpscare && !lanternsLocked)
         {
             LanternInteractable.LockAllLanterns(jumpscareLanternColor);
+            lanternsLocked = true;
         }
 
         Debug.Log($"KillerNPC '{gameObject.name}': Entered chase state!");
@@ -957,6 +973,14 @@ public class KillerNPC : MonoBehaviour
     {
         if (ambushTurning)
         {
+            return;
+        }
+        if (corpseRun != null)
+        {
+            if (!corpseRunGoing && currentState == KillerState.Idle)
+            {
+                StartCoroutine(CorpseRunGo());
+            }
             return;
         }
         if (lockCameraOnAmbush && !cameraLocked && !hasTriggeredGameOver)
@@ -997,6 +1021,47 @@ public class KillerNPC : MonoBehaviour
         }
 
         EnterChaseState();
+    }
+
+    /// <summary>
+    /// The Spirit has seen you from behind the gate leaf: the activation sound and the lanterns going red at once, her
+    /// head snapping over, and she lets go and comes round the leaf (SpiritCorpseRun); she is chasing as she comes round
+    /// its end.
+    /// </summary>
+    private IEnumerator CorpseRunGo()
+    {
+        corpseRunGoing = true;
+        Debug.Log($"KillerNPC '{gameObject.name}': Player detected! She lets go of the gate...");
+
+        if (audioSource != null && audioSource.isPlaying && audioSource.clip == idleLoopSound)
+        {
+            audioSource.Stop();
+            audioSource.loop = false;
+            audioSource.clip = null;
+        }
+        if (activationSound != null && audioSource != null)
+        {
+            if (activationSoundConstant)
+            {
+                audioSource.spatialBlend = 0f;
+            }
+            audioSource.PlayOneShot(activationSound, activationSoundVolume);
+        }
+        if (overrideLanternsOnJumpscare && !lanternsLocked)
+        {
+            LanternInteractable.LockAllLanterns(jumpscareLanternColor);
+            lanternsLocked = true;
+        }
+
+        float until = Time.time + corpseRun.Go();
+        while (Time.time < until && !hasTriggeredGameOver)
+        {
+            yield return null;
+        }
+        if (!hasTriggeredGameOver && currentState == KillerState.Idle)
+        {
+            EnterChaseState();
+        }
     }
 
     /// <summary>
@@ -1204,6 +1269,22 @@ public class KillerNPC : MonoBehaviour
         unlocksEnding = killerEvent.unlocksEnding;
         endingToUnlock = killerEvent.endingToUnlock;
 
+        // The sanity-0 Spirit waits behind the open gate leaf and comes at you as a broken corpse. If anything she needs
+        // is missing she comes as before.
+        if (killerEvent.corpseRun != null && useAmbushMode && corpseRun == null)
+        {
+            SpiritCorpseRun run = gameObject.AddComponent<SpiritCorpseRun>();
+            if (run.Begin(killerEvent.corpseRun, playerTransform, playerCamera, killStopDistance))
+            {
+                corpseRun = run;
+                chaseContortion = false;
+            }
+            else
+            {
+                Destroy(run);
+            }
+        }
+
         // Mark as initialized so Start() doesn't re-initialize
         if (ambushHairOnHead)
         {
@@ -1267,6 +1348,12 @@ public class KillerNPC : MonoBehaviour
 
         hasTriggeredGameOver = true;
         Debug.Log($"KillerNPC: Game over triggered by {gameObject.name}!");
+
+        // The Spirit's run gives her model back (mesh, bones, sounds) before her kill takes it over.
+        if (corpseRun != null)
+        {
+            corpseRun.Release();
+        }
 
         // If a standalone KillerJumpscare is attached, hand the whole scare off to it (richer shake +
         // face-bone aim + ending handling). Stop our own chase so it doesn't fight the jumpscare positioning.

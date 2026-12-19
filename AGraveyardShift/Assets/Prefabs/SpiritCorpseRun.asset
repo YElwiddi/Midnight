@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff1b0bbaf6394c96810c73e6b52b8e48, type: 3}
+  m_Name: SpiritCorpseRun
+  m_EditorClassIdentifier: Assembly-CSharp::SpiritCorpseRunSettings
+  leafName: FrontGate2
+  gapAlong: 2.217
+  behind: 0.3
+  roundAt: 3.66
+  goAnyway: 3.5
+  creakAt: 12.5
+  idle: {fileID: -203655887218126122, guid: e978c4624c97ff9479ca21c164975316, type: 3}
+  run: {fileID: -203655887218126122, guid: 2e2ebf17fed957e459f7a0c2c9f527df, type: 3}
+  creak: {fileID: 8300000, guid: 9df3399e0b11449c9253eca792d11f41, type: 3}
+  letGo: {fileID: 8300000, guid: 575efd295f92442c91f4d9eb4b0375b3, type: 3}
+  runLoop: {fileID: 8300000, guid: 07fad905fd1d4eab836cf0a61e618bbf, type: 3}
+  whine: {fileID: 8300000, guid: 4eec0ca713cb436db97443c479809f1e, type: 3}
+  cracks:
+  - {fileID: 8300000, guid: 3a88aa526c4c4349b377d183c4013002, type: 3}
+  - {fileID: 8300000, guid: d6da4d5ea3f24a6a8b2118966c28c4fe, type: 3}
+  - {fileID: 8300000, guid: 4d833eb6c96348448e1571dbb2f2e752, type: 3}
+  thuds:
+  - {fileID: 8300000, guid: 47d36fcd82f34c49af6dc218bdbc7933, type: 3}
+  - {fileID: 8300000, guid: 748c346f52354223bca6eddc8ed9570b, type: 3}
+  - {fileID: 8300000, guid: 17cec52557d6458a9e609113fdf1a04a, type: 3}
+  - {fileID: 8300000, guid: e7957834e9c4458580341e972116a830, type: 3}
+  volume: 1
+  spatial: 0.35

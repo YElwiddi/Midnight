@@ -1295,15 +1295,19 @@ public class GameFlowManager : MonoBehaviour
     private IEnumerator SpawnKillerWhenUnseen(ConditionalKillerEvent killerEvent)
     {
         GameObject spawnPoint = GameObject.Find(killerEvent.spawnPointName);
-        if (spawnPoint != null)
+        // The Spirit's corpse run: she is seen where she waits behind the gate leaf, not where her body stands.
+        SpiritCorpseRunSettings.Spot leafSpot = default(SpiritCorpseRunSettings.Spot);
+        bool behindLeaf = killerEvent.corpseRun != null && killerEvent.corpseRun.FindSpot(out leafSpot);
+        if (behindLeaf || spawnPoint != null)
         {
-            Vector3 feet = spawnPoint.transform.position;
+            Vector3 feet = behindLeaf ? leafSpot.wait : spawnPoint.transform.position;
+            string where = behindLeaf ? killerEvent.corpseRun.leafName : killerEvent.spawnPointName;
             bool waited = false;
             while (SpawnPointWatched(feet, killerEvent.outOfSightMinDistance))
             {
                 if (!waited)
                 {
-                    Debug.Log($"GameFlowManager: Killer '{killerEvent.eventName}' waits to appear until '{killerEvent.spawnPointName}' is out of sight.");
+                    Debug.Log($"GameFlowManager: Killer '{killerEvent.eventName}' waits to appear until '{where}' is out of sight.");
                     waited = true;
                 }
                 yield return new WaitForSeconds(0.2f);
@@ -1429,6 +1433,11 @@ public class GameFlowManager : MonoBehaviour
                 Debug.LogError($"GameFlowManager: Failed to calculate spawn position for killer '{killerEvent.eventName}'!");
                 return;
             }
+        }
+        else if (killerEvent.corpseRun != null && killerEvent.corpseRun.FindSpot(out SpiritCorpseRunSettings.Spot leafSpot))
+        {
+            // Her body waits on the navmesh at the end of the gate leaf; SpiritCorpseRun stands her behind it.
+            spawnPosition = leafSpot.start;
         }
         else
         {
